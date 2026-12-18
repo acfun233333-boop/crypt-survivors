@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地穴幸存者（Crypt Survivors）— 免费像素肉鸽割草网页小游戏</title>
+  <meta name="description" content="免费在线即玩的 2D 像素肉鸽幸存者割草网页游戏，免下载零登录。包含 6 种可进化超武、3 名像素英雄、每日固定种子挑战、5 分钟地穴巫妖 Boss 战与无尽模式。">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/crypt-survivors/zh/">
+  <link rel="alternate" hreflang="en" href="https://acfun233333-boop.github.io/crypt-survivors/">
+  <link rel="alternate" hreflang="zh-CN" href="https://acfun233333-boop.github.io/crypt-survivors/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://acfun233333-boop.github.io/crypt-survivors/">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#080a12">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="地穴幸存者（Crypt Survivors）— 免费像素肉鸽割草网页游戏">
+  <meta property="og:description" content="浏览器打开即玩 60fps 像素割草幸存者：6 把超武合成进化、3 名英雄、每日种子榜与无尽模式。">
+  <meta property="og:url" content="https://acfun233333-boop.github.io/crypt-survivors/zh/">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/crypt-survivors/assets/og-cover.svg">
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "地穴幸存者（Crypt Survivors）",
+    "inLanguage": "zh-CN",
+    "url": "https://acfun233333-boop.github.io/crypt-survivors/zh/",
+    "description": "免费 2D 像素肉鸽幸存者割草网页游戏，支持 6 种武器超武进化、3 名像素英雄、每日固定种子挑战与局外永久强化商店。",
+    "genre": ["Roguelike", "Action", "Arcade", "Horde Survivor"],
+    "gamePlatform": ["Web Browser", "HTML5"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "playMode": "SinglePlayer",
+    "sameAs": [
+      "https://github.com/acfun233333-boop/crypt-survivors",
+      "https://acfun233333-boop.github.io/",
+      "https://x.com/acfun233333",
+      "https://www.youtube.com/channel/UCQsOxwZiutK7XZDZH1ahN2w"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span>⚔ 地穴幸存者 · CRYPT SURVIVORS</span>
+      <span class="brand-badge">像素肉鸽</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../guide.html">武器进化攻略</a>
+      <a href="../embed.html">全屏模式</a>
+      <a href="../about.html">关于</a>
+      <a href="../">EN</a>
+      <a href="./" aria-current="page">中文</a>
+    </nav>
+  </header>
+
+  <section class="hero-header">
+    <h1>地穴幸存者（Crypt Survivors）— 免费像素肉鸽幸存者网页游戏</h1>
+    <p class="tagline">生存 5 分钟，合成进化 6 种像素超武，击败地穴巫妖并解锁无尽模式。免下载、手机电脑打开即玩。</p>
+  </section>
+
+  <main class="stage-wrap">
+    <div id="game-shell" class="game-shell">
+      <canvas id="game-canvas" width="960" height="540" aria-label="地穴幸存者游戏画布"></canvas>
+
+      <div id="hud" class="hud hidden">
+        <div>
+          <div class="xp-bar-wrap"><div id="xp-fill" class="xp-bar-fill"></div></div>
+          <div class="hud-top">
+            <div class="hud-group">
+              <span id="hud-level" class="hud-pill">LV 1</span>
+              <span id="hud-kills" class="hud-pill">☠ 0</span>
+              <span id="hud-gold" class="hud-pill gold">◈ 0</span>
+              <span id="hud-streak" class="hud-pill streak hidden">🔥 0x</span>
+            </div>
+            <div id="hud-timer" class="hud-pill timer">00:00</div>
+            <div class="hud-group">
+              <button id="btn-mute" class="hud-btn" type="button">音效: 开</button>
+              <button id="btn-fullscreen" class="hud-btn" type="button">全屏</button>
+              <button id="btn-pause" class="hud-btn" type="button">暂停</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="boss-bar-wrap" class="boss-bar-wrap hidden">
+          <div class="boss-name">☠ 地穴巫妖 · THE CRYPT LICH</div>
+          <div class="boss-track"><div id="boss-bar-fill" class="boss-fill"></div></div>
+        </div>
+
+        <div class="hud-bottom">
+          <div id="hud-slots" class="slot-bar"></div>
+          <button id="btn-dash" class="dash-pill" type="button">闪避冲刺 [空格]</button>
+        </div>
+      </div>
+
+      <div id="overlay-title" class="overlay">
+        <div class="modal-card">
+          <h2 class="modal-title">⚔ 地穴幸存者 ⚔</h2>
+          <p class="modal-sub">WASD / 方向键 / 触屏拖拽移动 • 空格无敌冲刺 • 武器自动开火</p>
+
+          <div id="hero-grid" class="hero-grid"></div>
+
+          <div class="btn-row">
+            <button id="btn-play" class="btn btn-primary" type="button">▶ 开始生存</button>
+            <button id="btn-daily" class="btn btn-gold" type="button">★ 每日种子挑战 (<span id="daily-seed-label"></span>)</button>
+            <button id="btn-armory" class="btn" type="button">⚒ 地穴军械库</button>
+            <button id="btn-leaderboard" class="btn" type="button">🏆 战绩榜</button>
+            <button id="btn-shake-toggle" class="btn" type="button">震屏: 强</button>
+          </div>
+
+          <div id="title-stats" class="stats-strip"></div>
+          <div id="title-tip-ticker" class="tip-ticker">提示：双刃升至 5 级 + 猩红之力即可进化为吸血超武「鲜血收割者」！</div>
+        </div>
+      </div>
+
+      <div id="overlay-armory" class="overlay hidden">
+        <div class="modal-card">
+          <h2 class="modal-title">⚒ 地穴军械库（永久强化）</h2>
+          <p class="modal-sub">金币本地自动存档，永久提升全英雄属性 • 当前金币：<strong id="armory-gold" style="color:#fbbf24">0g</strong></p>
+          <div id="armory-grid" class="armory-grid"></div>
+          <div class="btn-row">
+            <button id="btn-armory-back" class="btn btn-primary" type="button">← 返回主界面</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="overlay-levelup" class="overlay hidden">
+        <div class="modal-card">
+          <h2 class="modal-title">★ 升级三选一 ★</h2>
+          <p class="modal-sub">点击卡片或按键盘 1 / 2 / 3 选择强化</p>
+          <div id="draft-grid" class="draft-grid"></div>
+        </div>
+      </div>
+
+      <div id="overlay-pause" class="overlay hidden">
+        <div class="modal-card" style="max-width:420px;text-align:center">
+          <h2 class="modal-title">已暂停</h2>
+          <p class="modal-sub">按 ESC 或点击继续回到战场。</p>
+          <div class="btn-row">
+            <button id="btn-resume" class="btn btn-primary" type="button">▶ 继续游戏</button>
+            <button id="btn-quit" class="btn" type="button">返回主菜单</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="overlay-leaderboard" class="overlay hidden">
+        <div class="modal-card">
+          <h2 class="modal-title">🏆 地穴战绩榜</h2>
+          <div class="lb-tabs">
+            <button id="btn-lb-all" class="btn btn-primary" type="button">历史总榜</button>
+            <button id="btn-lb-daily" class="btn" type="button">★ 每日种子</button>
+          </div>
+          <div id="lb-summary" class="lb-summary"></div>
+          <div class="lb-table-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>猎手</th>
+                  <th>英雄</th>
+                  <th>击杀</th>
+                  <th>时长</th>
+                  <th>战力</th>
+                </tr>
+              </thead>
+              <tbody id="lb-body"></tbody>
+            </table>
+          </div>
+          <div class="callsign-bar">
+            <input id="input-callsign" class="callsign-input" type="text" maxlength="18" placeholder="输入你的代号" aria-label="玩家代号">
+            <button id="btn-save-callsign" class="btn" type="button">改名</button>
+            <button id="btn-copy-rank" class="btn btn-gold" type="button">📋 复制战绩卡</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-lb-back" class="btn btn-primary" type="button">← 返回</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="overlay-laststand" class="overlay hidden">
+        <div class="modal-card" style="max-width:460px;text-align:center">
+          <h2 class="modal-title">⚡ 绝地反击！</h2>
+          <p id="laststand-sub" class="modal-sub">释放地穴冲击波震飞怪潮并以 60% 血量复活（每局限 1 次）！</p>
+          <div class="btn-row">
+            <button id="btn-revive-now" class="btn btn-gold" type="button">⚡ 立刻复活反杀（1/局）</button>
+            <button id="btn-accept-fate" class="btn" type="button">☠ 结束本局</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="overlay-gameover" class="overlay hidden">
+        <div class="modal-card" style="max-width:540px;text-align:center">
+          <h2 id="gameover-title" class="modal-title">陨落于地穴</h2>
+          <p id="gameover-sub" class="modal-sub"></p>
+          <div id="gameover-nudge" class="nudge-banner hidden"></div>
+          <div id="gameover-stats" class="stats-strip" style="margin-bottom:16px"></div>
+          <div class="btn-row">
+            <button id="btn-endless" class="btn btn-gold hidden" type="button">∞ 进入无尽模式</button>
+            <button id="btn-retry" class="btn btn-primary" type="button">↻ 再来一局</button>
+            <button id="btn-end-lb" class="btn" type="button">🏆 战绩榜</button>
+            <button id="btn-end-menu" class="btn" type="button">主菜单与军械库</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="ad-wrap" aria-label="Advertisement" style="max-width:960px;margin:18px auto 0;text-align:center;">
+    <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+    <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+  </div>
+
+  <section class="content-wrap">
+    <article class="info-card">
+      <h2>地穴幸存者玩法说明</h2>
+      <p><strong>地穴幸存者（Crypt Survivors）</strong>是一款经典类吸血鬼幸存者风格的 2D 像素肉鸽割草网页小游戏，打开浏览器即可 60fps 畅玩。角色会自动释放武器，你只需走位收割经验宝石、搭配被动完成超武进化，扛过 5 分钟怪潮并击败地穴巫妖。</p>
+      <ul>
+        <li><strong>移动走位：</strong>键盘 <code>W A S D</code>、方向键，或直接鼠标/手机屏幕拖拽虚拟摇杆。</li>
+        <li><strong>无敌冲刺：</strong>按 <code>Space</code> 或 <code>Shift</code>（手机点冲刺按钮）穿透密集包围圈。</li>
+        <li><strong>精英宝箱：</strong>每 75 秒刷新金色精英守卫，击杀掉落宝箱与额外金币、即刻三选一。</li>
+        <li><strong>5 分钟 Boss 战与无尽模式：</strong>倒计时 <code>05:00</code> 唤醒<strong>地穴巫妖（The Crypt Lich）</strong>，击杀即通关并解锁无尽模式。</li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h2>6 种武器超武进化合成表</h2>
+      <p>将任意基础武器升到 <strong>5 级</strong> 并持有对应的 1 级以上被动道具，下次升级三选一即自动刷出超武进化：</p>
+      <table class="evo-table">
+        <thead>
+          <tr>
+            <th>基础武器（Lv 5）</th>
+            <th>对应被动道具</th>
+            <th>进化超武效果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>⚔ Twin Blade（双刃）</td><td>▲ Crimson Might（猩红之力）</td><td><strong>Blood Reaper（鲜血收割者）</strong> — 360° 猩红斩击 + 暴击吸血</td></tr>
+          <tr><td>✦ Arcane Bolt（奥术箭）</td><td>⏱ Chrono Tome（时之典）</td><td><strong>Storm Barrage（风暴齐射）</strong> — 高速四连穿透弹幕</td></tr>
+          <tr><td>❂ Orbiting Orbs（环绕法球）</td><td>» Wind Boots（疾风靴）</td><td><strong>Solar Halo（烈阳环）</strong> — 5 颗高速灼烧太阳法球</td></tr>
+          <tr><td>⚡ Chain Lightning（连锁闪电）</td><td>◎ Lodestone（磁石）</td><td><strong>Thunderstorm（雷霆风暴）</strong> — 双重落雷 + 范围电击</td></tr>
+          <tr><td>🔥 Fireball（火球术）</td><td>◈ Gilded Crown（镀金王冠）</td><td><strong>Hellfire Nova（狱火新星）</strong> — 三重巨型爆裂火球</td></tr>
+          <tr><td>❄ Frost Nova（冰霜新星）</td><td>♥ Aegis Heart（神盾之心）</td><td><strong>Absolute Zero（绝对零度）</strong> — 超大范围冰冻碎裂环</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="info-card">
+      <h2>更多免费游戏工具与小游戏</h2>
+      <ul>
+        <li><a href="https://acfun233333-boop.github.io/snowman-smash/">砸雪人（Snowman Smash）</a> — 物理布娃娃砸雪人网页小游戏合集</li>
+        <li><a href="https://acfun233333-boop.github.io/minecraft-anvil-order/zh/">我的世界 1.21+ 铁砧附魔顺序计算器</a> — 杜绝「过于昂贵」最优二叉树方案</li>
+        <li><a href="https://acfun233333-boop.github.io/fps-sensitivity-converter/zh/">FPS 鼠标灵敏度与 eDPI 换算器</a> — 支持无畏契约、CS2、Apex 等 9 款游戏</li>
+        <li><a href="https://acfun233333-boop.github.io/">查看全部 13 个免费网页游戏与工具 →</a></li>
+      </ul>
+    </article>
+  </section>
+
+  <footer class="site-footer">
+    <nav aria-label="底部导航">
+      <a href="./">开始玩</a>
+      <a href="../">English</a>
+      <a href="../guide.html">武器攻略</a>
+      <a href="../embed.html">全屏版</a>
+      <a href="../about.html">关于</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="../terms.html">使用条款</a>
+      <a href="../contact.html">联系反馈</a>
+    </nav>
+    <p>© 2026 Crypt Survivors（地穴幸存者）— 免费 HTML5 像素肉鸽幸存者网页游戏。</p>
+  </footer>
+
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

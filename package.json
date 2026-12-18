@@ -1,0 +1,8 @@
+{
+  "name": "crypt-survivors",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "indexnow:submit": "node scripts/indexnow-submit.mjs"
+  }
+}

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypt Survivors — Free Pixel Roguelike Survivor Browser Game</title>
+  <meta name="description" content="Play Crypt Survivors free in your browser with zero downloads. A fast-paced 2D pixel roguelike horde survivor game with 6 evolving weapons, 3 pixel heroes, daily seeded runs, and a 5-minute Crypt Lich boss fight.">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/crypt-survivors/">
+  <link rel="alternate" hreflang="en" href="https://acfun233333-boop.github.io/crypt-survivors/">
+  <link rel="alternate" hreflang="zh-CN" href="https://acfun233333-boop.github.io/crypt-survivors/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://acfun233333-boop.github.io/crypt-survivors/">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#080a12">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Crypt Survivors — Free Pixel Roguelike Survivor Game">
+  <meta property="og:description" content="Mow down relentless pixel hordes, evolve 6 arcane weapons, defeat the Crypt Lich in 5 minutes, and unlock Endless Mode. Free instant HTML5 play.">
+  <meta property="og:url" content="https://acfun233333-boop.github.io/crypt-survivors/">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/crypt-survivors/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Crypt Survivors — Free Pixel Roguelike Survivor">
+  <meta name="twitter:description" content="Instant 60fps pixel roguelike survivor game in your browser. Zero downloads, 6 weapon evolutions, daily seeded runs.">
+
+  <link rel="stylesheet" href="./css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Crypt Survivors",
+    "url": "https://acfun233333-boop.github.io/crypt-survivors/",
+    "description": "Free 2D pixel roguelike horde survivor browser game featuring 3 unlockable heroes, 6 evolving weapons, daily seeded runs, and permanent Crypt Armory upgrades.",
+    "genre": ["Roguelike", "Action", "Arcade", "Horde Survivor"],
+    "gamePlatform": ["Web Browser", "HTML5"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "playMode": "SinglePlayer",
+    "inLanguage": "en",
+    "sameAs": [
+      "https://github.com/acfun233333-boop/crypt-survivors",
+      "https://acfun233333-boop.github.io/",
+      "https://x.com/acfun233333",
+      "https://www.youtube.com/channel/UCQsOxwZiutK7XZDZH1ahN2w"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you evolve weapons in Crypt Survivors?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Level any weapon to Level 5 and own at least Level 1 of its matching passive item (for example, Twin Blade + Crimson Might evolves into Blood Reaper). The evolution appears automatically on your next level-up draft."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Crypt Survivors save my progress?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Gold earned during runs, unlocked heroes, Crypt Armory permanent upgrades, and best survival records are automatically saved in your browser localStorage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I play Crypt Survivors on mobile or without downloading?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Crypt Survivors runs 100% in your browser with zero downloads and includes an automatic touch virtual joystick for mobile and tablet play."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span>⚔ CRYPT SURVIVORS</span>
+      <span class="brand-badge">PIXEL ROGUELIKE</span>
+    </a>
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="./guide.html">Weapons &amp; Evolution Guide</a>
+      <a href="./embed.html">Fullscreen Embed</a>
+      <a href="./about.html">About</a>
+      <a href="./" aria-current="page">EN</a>
+      <a href="./zh/">中文</a>
+    </nav>
+  </header>
+
+  <section class="hero-header">
+    <h1>Crypt Survivors — Free Pixel Roguelike Survivor Game</h1>
+    <p class="tagline">Survive 5 minutes, evolve 6 pixel weapons, defeat the Crypt Lich, and enter Endless Mode. Zero downloads.</p>
+  </section>
+
+  <main class="stage-wrap">
+    <div id="game-shell" class="game-shell">
+      <canvas id="game-canvas" width="960" height="540" aria-label="Crypt Survivors game canvas"></canvas>
+
+      <!-- Live HUD -->
+      <div id="hud" class="hud hidden">
+        <div>
+          <div class="xp-bar-wrap"><div id="xp-fill" class="xp-bar-fill"></div></div>
+          <div class="hud-top">
+            <div class="hud-group">
+              <span id="hud-level" class="hud-pill">LV 1</span>
+              <span id="hud-kills" class="hud-pill">☠ 0</span>
+              <span id="hud-gold" class="hud-pill gold">◈ 0</span>
+              <span id="hud-streak" class="hud-pill streak hidden">🔥 0x</span>
+            </div>
+            <div id="hud-timer" class="hud-pill timer">00:00</div>
+            <div class="hud-group">
+              <button id="btn-mute" class="hud-btn" type="button">SFX: ON</button>
+              <button id="btn-fullscreen" class="hud-btn" type="button">FULL</button>
+              <button id="btn-pause" class="hud-btn" type="button">PAUSE</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="boss-bar-wrap" class="boss-bar-wrap hidden">
+          <div class="boss-name">☠ THE CRYPT LICH</div>
+          <div class="boss-track"><div id="boss-bar-fill" class="boss-fill"></div></div>
+        </div>
+
+        <div class="hud-bottom">
+          <div id="hud-slots" class="slot-bar"></div>
+          <button id="btn-dash" class="dash-pill" type="button">DASH [SPACE]</button>
+        </div>
+      </div>
+
+      <!-- Title Overlay -->
+      <div id="overlay-title" class="overlay">
+        <div class="modal-card">
+          <h2 class="modal-title">⚔ CRYPT SURVIVORS ⚔</h2>
+          <p class="modal-sub">WASD / Arrows / Touch Drag to Move • Space to Dash • Auto-Fire Weapons</p>
+
+          <div id="hero-grid" class="hero-grid"></div>
+
+          <div class="btn-row">
+            <button id="btn-play" class="btn btn-primary" type="button">▶ PLAY RUN</button>
+            <button id="btn-daily" class="btn btn-gold" type="button">★ DAILY RUN (<span id="daily-seed-label"></span>)</button>
+            <button id="btn-armory" class="btn" type="button">⚒ CRYPT ARMORY</button>
+            <button id="btn-leaderboard" class="btn" type="button">🏆 LEADERBOARD</button>
+            <button id="btn-shake-toggle" class="btn" type="button">Shake: FULL</button>
+          </div>
+
+          <div id="title-stats" class="stats-strip"></div>
+          <div id="title-tip-ticker" class="tip-ticker">TIP: Level Twin Blade to Lv5 + Crimson Might for Blood Reaper lifesteal!</div>
+        </div>
+      </div>
+
+      <!-- Armory Overlay -->
+      <div id="overlay-armory" class="overlay hidden">
+        <div class="modal-card">
+          <h2 class="modal-title">⚒ CRYPT ARMORY</h2>
+          <p class="modal-sub">Permanent upgrades saved across all runs • Available Gold: <strong id="armory-gold" style="color:#fbbf24">0g</strong></p>
+          <div id="armory-grid" class="armory-grid"></div>
+          <div class="btn-row">
+            <button id="btn-armory-back" class="btn btn-primary" type="button">← BACK TO CRYPT</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level-Up Draft Overlay -->
+      <div id="overlay-levelup" class="overlay hidden">
+        <div class="modal-card">
+          <h2 class="modal-title">★ LEVEL UP! ★</h2>
+          <p class="modal-sub">Choose 1 upgrade (Click or press 1 / 2 / 3)</p>
+          <div id="draft-grid" class="draft-grid"></div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="overlay-pause" class="overlay hidden">
+        <div class="modal-card" style="max-width:420px;text-align:center">
+          <h2 class="modal-title">PAUSED</h2>
+          <p class="modal-sub">Press ESC or Resume to jump back into the horde.</p>
+          <div class="btn-row">
+            <button id="btn-resume" class="btn btn-primary" type="button">▶ RESUME</button>
+            <button id="btn-quit" class="btn" type="button">EXIT TO TITLE</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard Overlay -->
+      <div id="overlay-leaderboard" class="overlay hidden">
+        <div class="modal-card">
+          <h2 class="modal-title">🏆 CRYPT LEADERBOARD</h2>
+          <div class="lb-tabs">
+            <button id="btn-lb-all" class="btn btn-primary" type="button">ALL-TIME HALL</button>
+            <button id="btn-lb-daily" class="btn" type="button">★ DAILY SEED</button>
+          </div>
+          <div id="lb-summary" class="lb-summary"></div>
+          <div class="lb-table-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Slayer</th>
+                  <th>Hero</th>
+                  <th>Kills</th>
+                  <th>Time</th>
+                  <th>Power</th>
+                </tr>
+              </thead>
+              <tbody id="lb-body"></tbody>
+            </table>
+          </div>
+          <div class="callsign-bar">
+            <input id="input-callsign" class="callsign-input" type="text" maxlength="18" placeholder="Your Callsign" aria-label="Player Callsign">
+            <button id="btn-save-callsign" class="btn" type="button">RENAME</button>
+            <button id="btn-copy-rank" class="btn btn-gold" type="button">📋 COPY FLEX CARD</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-lb-back" class="btn btn-primary" type="button">← BACK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Wind (Last Stand) Overlay -->
+      <div id="overlay-laststand" class="overlay hidden">
+        <div class="modal-card" style="max-width:460px;text-align:center">
+          <h2 class="modal-title">⚡ SECOND WIND!</h2>
+          <p id="laststand-sub" class="modal-sub">You fell — unleash a Crypt Shockwave to revive with 60% HP (1x per run)!</p>
+          <div class="btn-row">
+            <button id="btn-revive-now" class="btn btn-gold" type="button">⚡ REVIVE &amp; BLAST HORDE (1/RUN)</button>
+            <button id="btn-accept-fate" class="btn" type="button">☠ END RUN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Run End Overlay -->
+      <div id="overlay-gameover" class="overlay hidden">
+        <div class="modal-card" style="max-width:540px;text-align:center">
+          <h2 id="gameover-title" class="modal-title">YOU FALL IN THE CRYPT</h2>
+          <p id="gameover-sub" class="modal-sub"></p>
+          <div id="gameover-nudge" class="nudge-banner hidden"></div>
+          <div id="gameover-stats" class="stats-strip" style="margin-bottom:16px"></div>
+          <div class="btn-row">
+            <button id="btn-endless" class="btn btn-gold hidden" type="button">∞ CONTINUE ENDLESS MODE</button>
+            <button id="btn-retry" class="btn btn-primary" type="button">↻ PLAY AGAIN</button>
+            <button id="btn-end-lb" class="btn" type="button">🏆 LEADERBOARD</button>
+            <button id="btn-end-menu" class="btn" type="button">TITLE &amp; ARMORY</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="ad-wrap" aria-label="Advertisement" style="max-width:960px;margin:18px auto 0;text-align:center;">
+    <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+    <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+  </div>
+
+  <section class="content-wrap">
+    <article class="info-card">
+      <h2>How to Play Crypt Survivors</h2>
+      <p><strong>Crypt Survivors</strong> is an instant-play 2D pixel roguelike horde survivor game inspired by classic arcade bullet-heaven action. Your weapons fire automatically while you weave through waves of Crypt Slimes, Vampire Bats, Bone Stalkers, Blood Cultists, and Demon Brutes.</p>
+      <ul>
+        <li><strong>Move:</strong> <code>W A S D</code>, Arrow Keys, or click/touch-and-drag anywhere on the arena.</li>
+        <li><strong>Dash (Invulnerable):</strong> Press <code>Space</code> or <code>Shift</code> (or tap the Dash button) to burst through dense swarms.</li>
+        <li><strong>Elite Chests:</strong> Every 75 seconds a golden Elite Guardian spawns. Defeat it to grab a Treasure Chest for bonus gold and an instant upgrade draft.</li>
+        <li><strong>5-Minute Climax:</strong> At <code>05:00</code>, <strong>The Crypt Lich</strong> awakens. Vanquish the boss to win the run and unlock <strong>Endless Mode</strong>.</li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h2>Weapon Evolution Recipes</h2>
+      <p>Upgrade any weapon to <strong>Level 5</strong> and pair it with its matching Passive Item (Level 1+) to unlock its evolved form on your next level-up. See the full <a href="./guide.html">Weapons &amp; Boss Strategy Guide</a> for optimal builds.</p>
+      <table class="evo-table">
+        <thead>
+          <tr>
+            <th>Base Weapon (Lv 5)</th>
+            <th>Required Passive</th>
+            <th>Evolved Super Weapon</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>⚔ Twin Blade</td><td>▲ Crimson Might</td><td><strong>Blood Reaper</strong> (360° crimson slash + crit lifesteal)</td></tr>
+          <tr><td>✦ Arcane Bolt</td><td>⏱ Chrono Tome</td><td><strong>Storm Barrage</strong> (rapid 4-bolt piercing salvo)</td></tr>
+          <tr><td>❂ Orbiting Orbs</td><td>» Wind Boots</td><td><strong>Solar Halo</strong> (5 high-speed blazing solar orbs)</td></tr>
+          <tr><td>⚡ Chain Lightning</td><td>◎ Lodestone</td><td><strong>Thunderstorm</strong> (twin thunderbolts with AoE shock)</td></tr>
+          <tr><td>🔥 Fireball</td><td>◈ Gilded Crown</td><td><strong>Hellfire Nova</strong> (triple massive blast fireballs)</td></tr>
+          <tr><td>❄ Frost Nova</td><td>♥ Aegis Heart</td><td><strong>Absolute Zero</strong> (huge freezing shatter ring)</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="info-card">
+      <h2>Frequently Asked Questions</h2>
+      <h3>What is Daily Crypt Run?</h3>
+      <p>Every day (UTC) generates a shared deterministic seed (e.g. <code>CRYPT-2026-12-18</code>). Every player gets the exact same enemy waves and upgrade RNG so you can compare kill counts and survival times fairly.</p>
+      <h3>How do permanent upgrades work?</h3>
+      <p>All gold coins dropped by monsters, chests, and bosses are kept after your run ends. Spend them in the <strong>Crypt Armory</strong> to permanently boost Damage, Max HP, Move Speed, Magnet Range, Gold Greed, and Armor, or unlock Lyra (Ember Witch) and Kael (Frost Ranger).</p>
+    </article>
+
+    <article class="info-card">
+      <h2>More Free Browser Games &amp; Gaming Tools</h2>
+      <p>Explore more zero-download browser games and calculators from our indie web hub:</p>
+      <ul>
+        <li><a href="https://acfun233333-boop.github.io/snowman-smash/">Snowman Smash</a> — 60fps ragdoll sandbox &amp; holiday arcade browser games</li>
+        <li><a href="https://acfun233333-boop.github.io/krillion-practice/">Krillion Practice</a> — 25-second rarity trivia trainer across 12 categories</li>
+        <li><a href="https://acfun233333-boop.github.io/minecraft-anvil-order/">Minecraft 1.21+ Anvil Order Calculator</a> — Avoid "Too Expensive!" with binary-tree enchant ordering</li>
+        <li><a href="https://acfun233333-boop.github.io/fps-sensitivity-converter/">FPS Sensitivity &amp; eDPI Converter</a> — Exact cm/360° across Valorant, CS2, Apex &amp; 9 games</li>
+        <li><a href="https://acfun233333-boop.github.io/">All Free Games &amp; Calculators Hub →</a></li>
+      </ul>
+    </article>
+  </section>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer Navigation">
+      <a href="./">Play</a>
+      <a href="./zh/">中文版</a>
+      <a href="./guide.html">Strategy Guide</a>
+      <a href="./embed.html">Embed Version</a>
+      <a href="./about.html">About</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Use</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+    <p>© 2026 Crypt Survivors — Free HTML5 Pixel Roguelike Survivor Game. Playable instantly on desktop &amp; mobile.</p>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

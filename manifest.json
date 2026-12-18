@@ -1,0 +1,16 @@
+{
+  "name": "Crypt Survivors",
+  "short_name": "CryptSurvivors",
+  "description": "Free 2D pixel roguelike horde survivor browser game with 6 evolving weapons and daily seeded runs.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080a12",
+  "theme_color": "#080a12",
+  "icons": [
+    {
+      "src": "./assets/og-cover.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

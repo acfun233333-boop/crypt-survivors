@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypt Survivors — Fullscreen Embed Edition</title>
+  <meta name="description" content="Fullscreen iframe-ready edition of Crypt Survivors, a free 2D pixel roguelike horde survivor browser game.">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/crypt-survivors/">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="embed-body">
+  <h1 style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Crypt Survivors — Fullscreen Pixel Roguelike Survivor</h1>
+  <div id="game-shell" class="game-shell">
+    <canvas id="game-canvas" width="960" height="540" aria-label="Crypt Survivors game canvas"></canvas>
+
+    <div id="hud" class="hud hidden">
+      <div>
+        <div class="xp-bar-wrap"><div id="xp-fill" class="xp-bar-fill"></div></div>
+        <div class="hud-top">
+          <div class="hud-group">
+            <span id="hud-level" class="hud-pill">LV 1</span>
+            <span id="hud-kills" class="hud-pill">☠ 0</span>
+            <span id="hud-gold" class="hud-pill gold">◈ 0</span>
+            <span id="hud-streak" class="hud-pill streak hidden">🔥 0x</span>
+          </div>
+          <div id="hud-timer" class="hud-pill timer">00:00</div>
+          <div class="hud-group">
+            <button id="btn-mute" class="hud-btn" type="button">SFX: ON</button>
+            <button id="btn-fullscreen" class="hud-btn" type="button">FULL</button>
+            <button id="btn-pause" class="hud-btn" type="button">PAUSE</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="boss-bar-wrap" class="boss-bar-wrap hidden">
+        <div class="boss-name">☠ THE CRYPT LICH</div>
+        <div class="boss-track"><div id="boss-bar-fill" class="boss-fill"></div></div>
+      </div>
+
+      <div class="hud-bottom">
+        <div id="hud-slots" class="slot-bar"></div>
+        <button id="btn-dash" class="dash-pill" type="button">DASH [SPACE]</button>
+      </div>
+    </div>
+
+    <div id="overlay-title" class="overlay">
+      <div class="modal-card">
+        <h2 class="modal-title">⚔ CRYPT SURVIVORS ⚔</h2>
+        <p class="modal-sub">WASD / Arrows / Touch Drag • Space to Dash • Auto-Fire Weapons</p>
+        <div id="hero-grid" class="hero-grid"></div>
+        <div class="btn-row">
+          <button id="btn-play" class="btn btn-primary" type="button">▶ PLAY RUN</button>
+          <button id="btn-daily" class="btn btn-gold" type="button">★ DAILY (<span id="daily-seed-label"></span>)</button>
+          <button id="btn-armory" class="btn" type="button">⚒ ARMORY</button>
+          <button id="btn-leaderboard" class="btn" type="button">🏆 RANK</button>
+          <button id="btn-shake-toggle" class="btn" type="button">Shake: FULL</button>
+        </div>
+        <div id="title-stats" class="stats-strip"></div>
+        <div id="title-tip-ticker" class="tip-ticker">TIP: Level Twin Blade to Lv5 + Crimson Might for Blood Reaper lifesteal!</div>
+      </div>
+    </div>
+
+    <div id="overlay-armory" class="overlay hidden">
+      <div class="modal-card">
+        <h2 class="modal-title">⚒ CRYPT ARMORY</h2>
+        <p class="modal-sub">Available Gold: <strong id="armory-gold" style="color:#fbbf24">0g</strong></p>
+        <div id="armory-grid" class="armory-grid"></div>
+        <div class="btn-row">
+          <button id="btn-armory-back" class="btn btn-primary" type="button">← BACK</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay-levelup" class="overlay hidden">
+      <div class="modal-card">
+        <h2 class="modal-title">★ LEVEL UP! ★</h2>
+        <p class="modal-sub">Choose 1 upgrade (1 / 2 / 3 or Click)</p>
+        <div id="draft-grid" class="draft-grid"></div>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="overlay hidden">
+      <div class="modal-card" style="max-width:420px;text-align:center">
+        <h2 class="modal-title">PAUSED</h2>
+        <div class="btn-row">
+          <button id="btn-resume" class="btn btn-primary" type="button">▶ RESUME</button>
+          <button id="btn-quit" class="btn" type="button">EXIT TO TITLE</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay-leaderboard" class="overlay hidden">
+      <div class="modal-card">
+        <h2 class="modal-title">🏆 CRYPT LEADERBOARD</h2>
+        <div class="lb-tabs">
+          <button id="btn-lb-all" class="btn btn-primary" type="button">ALL-TIME HALL</button>
+          <button id="btn-lb-daily" class="btn" type="button">★ DAILY SEED</button>
+        </div>
+        <div id="lb-summary" class="lb-summary"></div>
+        <div class="lb-table-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Slayer</th>
+                <th>Hero</th>
+                <th>Kills</th>
+                <th>Time</th>
+                <th>Power</th>
+              </tr>
+            </thead>
+            <tbody id="lb-body"></tbody>
+          </table>
+        </div>
+        <div class="callsign-bar">
+          <input id="input-callsign" class="callsign-input" type="text" maxlength="18" placeholder="Your Callsign" aria-label="Player Callsign">
+          <button id="btn-save-callsign" class="btn" type="button">RENAME</button>
+          <button id="btn-copy-rank" class="btn btn-gold" type="button">📋 COPY FLEX CARD</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-lb-back" class="btn btn-primary" type="button">← BACK</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay-laststand" class="overlay hidden">
+      <div class="modal-card" style="max-width:460px;text-align:center">
+        <h2 class="modal-title">⚡ SECOND WIND!</h2>
+        <p id="laststand-sub" class="modal-sub">Unleash a shockwave to revive with 60% HP (1x per run)!</p>
+        <div class="btn-row">
+          <button id="btn-revive-now" class="btn btn-gold" type="button">⚡ REVIVE &amp; BLAST (1/RUN)</button>
+          <button id="btn-accept-fate" class="btn" type="button">☠ END RUN</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="overlay hidden">
+      <div class="modal-card" style="max-width:540px;text-align:center">
+        <h2 id="gameover-title" class="modal-title">YOU FALL IN THE CRYPT</h2>
+        <p id="gameover-sub" class="modal-sub"></p>
+        <div id="gameover-nudge" class="nudge-banner hidden"></div>
+        <div id="gameover-stats" class="stats-strip" style="margin-bottom:16px"></div>
+        <div class="btn-row">
+          <button id="btn-endless" class="btn btn-gold hidden" type="button">∞ ENDLESS MODE</button>
+          <button id="btn-retry" class="btn btn-primary" type="button">↻ PLAY AGAIN</button>
+          <button id="btn-end-lb" class="btn" type="button">🏆 RANK</button>
+          <button id="btn-end-menu" class="btn" type="button">TITLE &amp; ARMORY</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

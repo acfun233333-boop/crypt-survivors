@@ -1,0 +1,15 @@
+# Crypt Survivors
+> Free 60fps HTML5 2D pixel roguelike horde survivor browser game with 6 evolving weapons, 3 pixel heroes, daily seeded runs, a 5-minute Crypt Lich boss fight, and Endless Mode — playable instantly with zero downloads.
+
+## Canonical URLs
+- Home / Play (English): https://acfun233333-boop.github.io/crypt-survivors/
+- 中文版（Simplified Chinese）: https://acfun233333-boop.github.io/crypt-survivors/zh/
+- Weapons & Boss Strategy Guide: https://acfun233333-boop.github.io/crypt-survivors/guide.html
+- Fullscreen Embed / itch.io Edition: https://acfun233333-boop.github.io/crypt-survivors/embed.html
+- About: https://acfun233333-boop.github.io/crypt-survivors/about.html
+
+## Key Facts
+- 100% free browser game; no login, no installation, works on desktop (WASD/Arrows + Space Dash) and mobile (touch virtual joystick).
+- 6 base weapons (Twin Blade, Arcane Bolt, Orbiting Orbs, Chain Lightning, Fireball, Frost Nova) with 6 paired passive evolutions (Blood Reaper, Storm Barrage, Solar Halo, Thunderstorm, Hellfire Nova, Absolute Zero).
+- 3 unlockable heroes (Sir Alden, Lyra, Kael) and permanent Crypt Armory upgrades saved locally in the browser.
+- Deterministic Daily Crypt Run seeded by UTC date (e.g., CRYPT-YYYY-MM-DD).
