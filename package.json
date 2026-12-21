@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test tests/properties.test.mjs",
+    "bench": "node tests/bench_speed.mjs",
     "indexnow:submit": "node scripts/indexnow-submit.mjs"
   }
 }
